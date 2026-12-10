@@ -11,10 +11,11 @@
 #pragma GCC diagnostic ignored "-Wcpp"
 #endif
 
-#define C2PY_VERSION_MAJOR 0
-#define C2PY_VERSION_MINOR 1
+#define C2PY_VERSION_MAJOR 1
+#define C2PY_VERSION_MINOR 0
 
 #include <c2py/c2py.hpp>
+#include <c2py/version_check.hpp>
 
 using c2py::operator""_a;
 
@@ -22,23 +23,23 @@ using c2py::operator""_a;
 
 // ==================== module classes =====================
 
-// --------- class _c2py_cls_0 -----------
-using _c2py_cls_0 = cppdlr::dyson_it_ppsc<
+// --------- class _c2py_cls_e9dfd3f5 -----------
+using _c2py_cls_e9dfd3f5 = cppdlr::dyson_it_ppsc<
    nda::basic_array<std::complex<double>, 2, nda::C_layout, 'A', nda::heap_basic<nda::mem::mallocator<nda::mem::AddressSpace::Host>>>,
    std::complex<double>>;
-template <> constexpr bool c2py::is_wrapped<_c2py_cls_0>     = true;
-template <> inline constexpr auto c2py::tp_name<_c2py_cls_0> = "triqs_xca.dlr_dyson_ppsc.DysonItPPSC";
-static auto _c2py_init_0                                     = c2py::dispatcher_c_kw_t{
+template <> constexpr bool c2py::is_wrapped<_c2py_cls_e9dfd3f5>     = true;
+template <> inline constexpr auto c2py::tp_name<_c2py_cls_e9dfd3f5> = "triqs_xca.dlr_dyson_ppsc.DysonItPPSC";
+static const auto _c2py_init_e801efc0                               = c2py::dispatcher_c_kw_t{
    c2py::c_constructor<
-                                          _c2py_cls_0, double, cppdlr::imtime_ops,
-                                          const nda::basic_array<std::complex<double>, 2, nda::C_layout, 'A', nda::heap_basic<nda::mem::mallocator<nda::mem::AddressSpace::Host>>> &>(
+      _c2py_cls_e9dfd3f5, double, cppdlr::imtime_ops,
+      const nda::basic_array<std::complex<double>, 2, nda::C_layout, 'A', nda::heap_basic<nda::mem::mallocator<nda::mem::AddressSpace::Host>>> &>(
       "beta", "itops", "h"),
-   c2py::c_constructor<_c2py_cls_0, double, cppdlr::imtime_ops,
-                                                           const nda::basic_array_view<std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                                       nda::borrowed<nda::mem::AddressSpace::Host>> &>("beta", "itops", "g0")};
-template <> constexpr initproc c2py::tp_init<_c2py_cls_0> = c2py::pyfkw_constructor<_c2py_init_0>;
+   c2py::c_constructor<_c2py_cls_e9dfd3f5, double, cppdlr::imtime_ops,
+                       const nda::basic_array_view<std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                                                   nda::borrowed<nda::mem::AddressSpace::Host>> &>("beta", "itops", "g0")};
+template <> constexpr initproc c2py::tp_init<_c2py_cls_e9dfd3f5> = c2py::pyfkw_constructor<_c2py_init_e801efc0>;
 template <>
-const std::string c2py::tp_ctor_doc<_c2py_cls_0> = _c2py_init_0.doc(
+const std::string c2py::tp_ctor_doc<_c2py_cls_e9dfd3f5> = _c2py_init_e801efc0.doc(
    R"DOC(
 [1] Constructor for dyson_it
 
@@ -71,8 +72,8 @@ g0 : {par_3}
     {c2py::python_typename<const nda::basic_array_view<std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
                                                        nda::borrowed<nda::mem::AddressSpace::Host>> &>()}});
 // solve
-static auto const _c2py_fun_0 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_a6394e90 = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_e9dfd3f5 &self,
       const nda::basic_array_view<std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
                                   nda::borrowed<nda::mem::AddressSpace::Host>> &sig,
       double eta) -> decltype(auto) {
@@ -82,8 +83,8 @@ static auto const _c2py_fun_0 = c2py::dispatcher_f_kw_t{c2py::cmethod(
    "self", "sig", "eta")};
 
 // solve_with_op
-static auto const _c2py_fun_1 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_6f97eeed = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_e9dfd3f5 &self,
       const nda::basic_array_view<std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
                                   nda::borrowed<nda::mem::AddressSpace::Host>> &sig,
       double eta,
@@ -95,7 +96,7 @@ static auto const _c2py_fun_1 = c2py::dispatcher_f_kw_t{c2py::cmethod(
    },
    "self", "sig", "eta", "op")};
 
-static const auto _c2py_doc_0 = _c2py_fun_0.doc(
+static const auto _c2py_doc_a6394e90 = _c2py_fun_a6394e90.doc(
    R"DOC(
 Solve pseudo-particle Dyson equation for given self-energy
 
@@ -121,7 +122,7 @@ Returns
     {c2py::python_typename<double>()}},
    {c2py::python_typename<
       nda::basic_array<std::complex<double>, 3, nda::C_layout, 'A', nda::heap_basic<nda::mem::mallocator<nda::mem::AddressSpace::Host>>>>()});
-static const auto _c2py_doc_1 = _c2py_fun_1.doc(
+static const auto _c2py_doc_6f97eeed = _c2py_fun_6f97eeed.doc(
    R"DOC(
 Solve pseudo-particle Dyson equation for given self-energy, chemical potential, and operator.
 
@@ -153,24 +154,27 @@ Returns
       nda::basic_array<std::complex<double>, 3, nda::C_layout, 'A', nda::heap_basic<nda::mem::mallocator<nda::mem::AddressSpace::Host>>>>()});
 
 // ----- Method table ----
-template <>
-PyMethodDef c2py::tp_methods<_c2py_cls_0>[] = {
-   {"solve", (PyCFunction)c2py::pyfkw<_c2py_fun_0>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_0.c_str()},
-   {"solve_with_op", (PyCFunction)c2py::pyfkw<_c2py_fun_1>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_1.c_str()},
+// clang-format off
+template <> PyMethodDef c2py::tp_methods<_c2py_cls_e9dfd3f5>[] = {
+   PMDF("solve", a6394e90),
+   PMDF("solve_with_op", 6f97eeed),
    {nullptr, nullptr, 0, nullptr} // Sentinel
 };
+// clang-format on
 
 template <>
-const std::string c2py::tp_doc<_c2py_cls_0> = R"DOC(Class for solving the pseudo-particle Dyson equation in imaginary time)DOC"
-   + std::string{"\n\n----------\n\n"} + c2py::tp_ctor_doc<_c2py_cls_0>;
+const std::string c2py::tp_doc<_c2py_cls_e9dfd3f5> = R"DOC(Class for solving the pseudo-particle Dyson equation in imaginary time)DOC"
+   + std::string{"\n\n----------\n\n"} + c2py::tp_ctor_doc<_c2py_cls_e9dfd3f5>;
 
 // ==================== module functions ====================
 
 //--------------------- module function table  -----------------------------
 
+// clang-format off
 static PyMethodDef module_methods[] = {
-   {nullptr, nullptr, 0, nullptr} // Sentinel
+   {nullptr, nullptr, 0, nullptr}  // Sentinel
 };
+// clang-format on
 
 //--------------------- module struct & init error definition ------------
 
@@ -199,17 +203,15 @@ extern "C" __attribute__((visibility("default"))) PyObject *PyInit_dlr_dyson_pps
 
   PyObject *m;
 
-  if (PyType_Ready(&c2py::wrap_pytype<c2py::py_range>) < 0) return NULL;
-  if (PyType_Ready(&c2py::wrap_pytype<_c2py_cls_0>) < 0) return NULL;
+  if (PyType_Ready(&c2py::wrap_pytype<_c2py_cls_e9dfd3f5>) < 0) return NULL;
 
   m = PyModule_Create(&module_def);
   if (m == NULL) return NULL;
 
-  auto &conv_table = *c2py::conv_table_sptr.get();
-
-  conv_table[std::type_index(typeid(c2py::py_range)).name()] = &c2py::wrap_pytype<c2py::py_range>;
-#define _add_type(T, N) c2py::add_type_object_to_main<T>(N, m, conv_table)
-  _add_type(_c2py_cls_0, "DysonItPPSC");
+  if (not c2py::register_internal_types()) return NULL;
+#define _add_type(T, N)                                                                                                                              \
+  if (not c2py::add_type_object_to_main<T>(N, m)) return NULL
+  _add_type(_c2py_cls_e9dfd3f5, "DysonItPPSC");
 #undef _add_type
 
   return m;
