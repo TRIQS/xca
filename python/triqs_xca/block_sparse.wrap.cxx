@@ -11,10 +11,11 @@
 #pragma GCC diagnostic ignored "-Wcpp"
 #endif
 
-#define C2PY_VERSION_MAJOR 0
-#define C2PY_VERSION_MINOR 1
+#define C2PY_VERSION_MAJOR 1
+#define C2PY_VERSION_MINOR 0
 
 #include <c2py/c2py.hpp>
+#include <c2py/version_check.hpp>
 
 using c2py::operator""_a;
 
@@ -22,43 +23,43 @@ using c2py::operator""_a;
 
 // ==================== module classes =====================
 
-// --------- class _c2py_cls_0 -----------
-using _c2py_cls_0                                            = triqs_xca::block_sparse::DiagramEvaluator;
-template <> constexpr bool c2py::is_wrapped<_c2py_cls_0>     = true;
-template <> inline constexpr auto c2py::tp_name<_c2py_cls_0> = "triqs_xca.block_sparse.DiagramEvaluator";
-static auto _c2py_init_0                                     = c2py::dispatcher_c_kw_t{
+// --------- class _c2py_cls_efedd95d -----------
+using _c2py_cls_efedd95d                                            = triqs_xca::block_sparse::DiagramEvaluator;
+template <> constexpr bool c2py::is_wrapped<_c2py_cls_efedd95d>     = true;
+template <> inline constexpr auto c2py::tp_name<_c2py_cls_efedd95d> = "triqs_xca.block_sparse.DiagramEvaluator";
+static const auto _c2py_init_823be880                               = c2py::dispatcher_c_kw_t{
    c2py::c_constructor<
-                                          _c2py_cls_0,
-                                          nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<1> &>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad"),
+      _c2py_cls_efedd95d,
+      nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>,
+      triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<1> &>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad"),
    c2py::c_constructor<
-                                          _c2py_cls_0,
-                                          nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<0> &>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad"),
+      _c2py_cls_efedd95d,
+      nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>,
+      triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<0> &>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad"),
    c2py::c_constructor<
-                                          _c2py_cls_0,
-                                          nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<1> &, const std::vector<triqs::operators::many_body_operator_real> &,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad", "dynint_ops", "dynint_coeffs"),
+      _c2py_cls_efedd95d,
+      nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>,
+      triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<1> &, const std::vector<triqs::operators::many_body_operator_real> &,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad", "dynint_ops", "dynint_coeffs"),
    c2py::c_constructor<
-                                          _c2py_cls_0,
-                                          nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>,
-                                          triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<0> &, const std::vector<triqs::operators::many_body_operator_real> &,
-                                          nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
-                                                                nda::borrowed<nda::mem::AddressSpace::Host>>>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad", "dynint_ops",
-                                                                                                              "dynint_coeffs")};
-template <> constexpr initproc c2py::tp_init<_c2py_cls_0> = c2py::pyfkw_constructor<_c2py_init_0>;
+      _c2py_cls_efedd95d,
+      nda::basic_array_view<const double, 1, nda::C_stride_layout, 'V', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>>,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>,
+      triqs::mesh::dlr_imtime, const triqs::atom_diag::atom_diag<0> &, const std::vector<triqs::operators::many_body_operator_real> &,
+      nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
+                            nda::borrowed<nda::mem::AddressSpace::Host>>>("hyb_poles", "hyb_coeffs", "tau_mesh", "ad", "dynint_ops",
+                                                                          "dynint_coeffs")};
+template <> constexpr initproc c2py::tp_init<_c2py_cls_efedd95d> = c2py::pyfkw_constructor<_c2py_init_823be880>;
 template <>
-const std::string c2py::tp_ctor_doc<_c2py_cls_0> = _c2py_init_0.doc(
+const std::string c2py::tp_ctor_doc<_c2py_cls_efedd95d> = _c2py_init_823be880.doc(
    R"DOC(
 [1, 2] Constructor for DiagramEvaluator
 
@@ -108,9 +109,9 @@ dynint_coeffs : {par_9}
     {c2py::python_typename<nda::basic_array_view<const std::complex<double>, 3, nda::C_stride_layout, 'A', nda::default_accessor,
                                                  nda::borrowed<nda::mem::AddressSpace::Host>>>()}});
 // compute_one_time_correlator
-static auto const _c2py_fun_0 = c2py::dispatcher_f_kw_t{
+static auto const _c2py_fun_1cf6384f = c2py::dispatcher_f_kw_t{
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          const std::vector<triqs::operators::many_body_operator_real> &ops_tau, const std::vector<triqs::operators::many_body_operator_real> &ops_0,
          const triqs::atom_diag::atom_diag<1> &ad,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
@@ -118,7 +119,7 @@ static auto const _c2py_fun_0 = c2py::dispatcher_f_kw_t{
          -> decltype(auto) { return self.template compute_one_time_correlator<true>(G_ppsc, ops_tau, ops_0, ad, topology, f_ix_vec); },
       "self", "G_ppsc", "ops_tau", "ops_0", "ad", "topology", "f_ix_vec"),
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          const std::vector<triqs::operators::many_body_operator_real> &ops_tau, const std::vector<triqs::operators::many_body_operator_real> &ops_0,
          const triqs::atom_diag::atom_diag<0> &ad,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
@@ -127,145 +128,148 @@ static auto const _c2py_fun_0 = c2py::dispatcher_f_kw_t{
       "self", "G_ppsc", "ops_tau", "ops_0", "ad", "topology", "f_ix_vec")};
 
 // compute_self_energy
-static auto const _c2py_fun_1 = c2py::dispatcher_f_kw_t{
+static auto const _c2py_fun_e5bb193a = c2py::dispatcher_f_kw_t{
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology)
          -> decltype(auto) { return self.compute_self_energy(G_ppsc, topology); },
       "self", "G_ppsc", "topology"),
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
          int f_ix) -> decltype(auto) { return self.compute_self_energy(G_ppsc, topology, f_ix); },
       "self", "G_ppsc", "topology", "f_ix"),
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
          nda::basic_array_view<const int, 1, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> f_ix_vec)
          -> decltype(auto) { return self.compute_self_energy(G_ppsc, topology, f_ix_vec); },
       "self", "G_ppsc", "topology", "f_ix_vec")};
 
 // compute_single_ptcle_gf
-static auto const _c2py_fun_2 = c2py::dispatcher_f_kw_t{
+static auto const _c2py_fun_d1c2d042 = c2py::dispatcher_f_kw_t{
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology)
          -> decltype(auto) { return self.compute_single_ptcle_gf(G_ppsc, topology); },
       "self", "G_ppsc", "topology"),
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
          int f_ix) -> decltype(auto) { return self.compute_single_ptcle_gf(G_ppsc, topology, f_ix); },
       "self", "G_ppsc", "topology", "f_ix"),
    c2py::cmethod(
-      [](_c2py_cls_0 &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
+      [](_c2py_cls_efedd95d &self, triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc,
          nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
          nda::basic_array_view<const int, 1, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> f_ix_vec)
          -> decltype(auto) { return self.compute_single_ptcle_gf(G_ppsc, topology, f_ix_vec); },
       "self", "G_ppsc", "topology", "f_ix_vec")};
 
 // get_num_self_energy_backbones
-static auto const _c2py_fun_3 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_b413c901 = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_efedd95d &self,
       nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology)
       -> decltype(auto) { return self.get_num_self_energy_backbones(topology); },
    "self", "topology")};
 
 // get_num_single_ptcle_gf_backbones
-static auto const _c2py_fun_4 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_d08f0931 = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_efedd95d &self,
       nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology)
       -> decltype(auto) { return self.get_num_single_ptcle_gf_backbones(topology); },
    "self", "topology")};
 
 // print_self_energy_backbone
-static auto const _c2py_fun_5 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_c43b8258 = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_efedd95d &self,
       nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
       int f_ix) -> decltype(auto) { return self.print_self_energy_backbone(topology, f_ix); },
    "self", "topology", "f_ix")};
 
 // print_single_ptcle_gf_backbone
-static auto const _c2py_fun_6 = c2py::dispatcher_f_kw_t{c2py::cmethod(
-   [](_c2py_cls_0 &self,
+static auto const _c2py_fun_879f2f68 = c2py::dispatcher_f_kw_t{c2py::cmethod(
+   [](_c2py_cls_efedd95d &self,
       nda::basic_array_view<const int, 2, nda::C_stride_layout, 'A', nda::default_accessor, nda::borrowed<nda::mem::AddressSpace::Host>> topology,
       int f_ix) -> decltype(auto) { return self.print_single_ptcle_gf_backbone(topology, f_ix); },
    "self", "topology", "f_ix")};
 
 // reset
-static auto const _c2py_fun_7 = c2py::dispatcher_f_kw_t{c2py::cmethod([](_c2py_cls_0 &self) -> decltype(auto) { return self.reset(); }, "self")};
+static auto const _c2py_fun_b0d26158 =
+   c2py::dispatcher_f_kw_t{c2py::cmethod([](_c2py_cls_efedd95d &self) -> decltype(auto) { return self.reset(); }, "self")};
 
-static const auto _c2py_doc_0 = _c2py_fun_0.doc(R"DOC()DOC");
-static const auto _c2py_doc_1 = _c2py_fun_1.doc(R"DOC()DOC");
-static const auto _c2py_doc_2 = _c2py_fun_2.doc(R"DOC()DOC");
-static const auto _c2py_doc_3 = _c2py_fun_3.doc(R"DOC()DOC");
-static const auto _c2py_doc_4 = _c2py_fun_4.doc(R"DOC()DOC");
-static const auto _c2py_doc_5 = _c2py_fun_5.doc(R"DOC()DOC");
-static const auto _c2py_doc_6 = _c2py_fun_6.doc(R"DOC()DOC");
-static const auto _c2py_doc_7 = _c2py_fun_7.doc(R"DOC()DOC");
+static const auto _c2py_doc_1cf6384f = _c2py_fun_1cf6384f.doc(R"DOC()DOC");
+static const auto _c2py_doc_e5bb193a = _c2py_fun_e5bb193a.doc(R"DOC()DOC");
+static const auto _c2py_doc_d1c2d042 = _c2py_fun_d1c2d042.doc(R"DOC()DOC");
+static const auto _c2py_doc_b413c901 = _c2py_fun_b413c901.doc(R"DOC()DOC");
+static const auto _c2py_doc_d08f0931 = _c2py_fun_d08f0931.doc(R"DOC()DOC");
+static const auto _c2py_doc_c43b8258 = _c2py_fun_c43b8258.doc(R"DOC()DOC");
+static const auto _c2py_doc_879f2f68 = _c2py_fun_879f2f68.doc(R"DOC()DOC");
+static const auto _c2py_doc_b0d26158 = _c2py_fun_b0d26158.doc(R"DOC()DOC");
 
 // ----- Method table ----
-template <>
-PyMethodDef c2py::tp_methods<_c2py_cls_0>[] = {
-   {"compute_one_time_correlator", (PyCFunction)c2py::pyfkw<_c2py_fun_0>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_0.c_str()},
-   {"compute_self_energy", (PyCFunction)c2py::pyfkw<_c2py_fun_1>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_1.c_str()},
-   {"compute_single_ptcle_gf", (PyCFunction)c2py::pyfkw<_c2py_fun_2>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_2.c_str()},
-   {"get_num_self_energy_backbones", (PyCFunction)c2py::pyfkw<_c2py_fun_3>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_3.c_str()},
-   {"get_num_single_ptcle_gf_backbones", (PyCFunction)c2py::pyfkw<_c2py_fun_4>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_4.c_str()},
-   {"print_self_energy_backbone", (PyCFunction)c2py::pyfkw<_c2py_fun_5>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_5.c_str()},
-   {"print_single_ptcle_gf_backbone", (PyCFunction)c2py::pyfkw<_c2py_fun_6>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_6.c_str()},
-   {"reset", (PyCFunction)c2py::pyfkw<_c2py_fun_7>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_7.c_str()},
+// clang-format off
+template <> PyMethodDef c2py::tp_methods<_c2py_cls_efedd95d>[] = {
+   PMDF("compute_one_time_correlator", 1cf6384f),
+   PMDF("compute_self_energy", e5bb193a),
+   PMDF("compute_single_ptcle_gf", d1c2d042),
+   PMDF("get_num_self_energy_backbones", b413c901),
+   PMDF("get_num_single_ptcle_gf_backbones", d08f0931),
+   PMDF("print_self_energy_backbone", c43b8258),
+   PMDF("print_single_ptcle_gf_backbone", 879f2f68),
+   PMDF("reset", b0d26158),
    {nullptr, nullptr, 0, nullptr} // Sentinel
 };
+// clang-format on
 
-constexpr auto _c2py_doc_member_0  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_1  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_2  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_3  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_4  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_5  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_6  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_7  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_8  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_9  = R"DOC()DOC";
-constexpr auto _c2py_doc_member_10 = R"DOC()DOC";
-constexpr auto _c2py_doc_member_11 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_690fb48f = R"DOC()DOC";
+constexpr auto _c2py_doc_member_ec2cc1ad = R"DOC()DOC";
+constexpr auto _c2py_doc_member_d02c9599 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_f64ab6b5 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_5c9f112b = R"DOC()DOC";
+constexpr auto _c2py_doc_member_e92cbcf4 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_da3e2bcd = R"DOC()DOC";
+constexpr auto _c2py_doc_member_c62c85db = R"DOC()DOC";
+constexpr auto _c2py_doc_member_c52c8448 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_b4c75541 = R"DOC()DOC";
+constexpr auto _c2py_doc_member_bdbe62ee = R"DOC()DOC";
+constexpr auto _c2py_doc_member_04684bd5 = R"DOC()DOC";
 
 // ----- Member and property table ----
 
 template <>
-constinit PyGetSetDef c2py::tp_getset<_c2py_cls_0>[] = {c2py::getsetdef_from_member<&_c2py_cls_0::beta, _c2py_cls_0>("beta", _c2py_doc_member_0),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::r, _c2py_cls_0>("r", _c2py_doc_member_1),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::n, _c2py_cls_0>("n", _c2py_doc_member_2),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::n_hyb, _c2py_cls_0>("n_hyb", _c2py_doc_member_3),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::n_int, _c2py_cls_0>("n_int", _c2py_doc_member_4),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::q, _c2py_cls_0>("q", _c2py_doc_member_5),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::Nmax, _c2py_cls_0>("Nmax", _c2py_doc_member_6),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::T, _c2py_cls_0>("T", _c2py_doc_member_7),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::U, _c2py_cls_0>("U", _c2py_doc_member_8),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::GKt, _c2py_cls_0>("GKt", _c2py_doc_member_9),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::Tkaps, _c2py_cls_0>("Tkaps", _c2py_doc_member_10),
-                                                        c2py::getsetdef_from_member<&_c2py_cls_0::Tmu, _c2py_cls_0>("Tmu", _c2py_doc_member_11),
+constinit PyGetSetDef c2py::tp_getset<_c2py_cls_efedd95d>[] = {
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::beta, _c2py_cls_efedd95d>("beta", _c2py_doc_member_690fb48f),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::r, _c2py_cls_efedd95d>("r", _c2py_doc_member_ec2cc1ad),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::n, _c2py_cls_efedd95d>("n", _c2py_doc_member_d02c9599),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::n_hyb, _c2py_cls_efedd95d>("n_hyb", _c2py_doc_member_f64ab6b5),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::n_int, _c2py_cls_efedd95d>("n_int", _c2py_doc_member_5c9f112b),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::q, _c2py_cls_efedd95d>("q", _c2py_doc_member_e92cbcf4),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::Nmax, _c2py_cls_efedd95d>("Nmax", _c2py_doc_member_da3e2bcd),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::T, _c2py_cls_efedd95d>("T", _c2py_doc_member_c62c85db),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::U, _c2py_cls_efedd95d>("U", _c2py_doc_member_c52c8448),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::GKt, _c2py_cls_efedd95d>("GKt", _c2py_doc_member_b4c75541),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::Tkaps, _c2py_cls_efedd95d>("Tkaps", _c2py_doc_member_bdbe62ee),
+   c2py::getsetdef_from_member<&_c2py_cls_efedd95d::Tmu, _c2py_cls_efedd95d>("Tmu", _c2py_doc_member_04684bd5),
 
-                                                        {nullptr, nullptr, nullptr, nullptr, nullptr}};
+   {nullptr, nullptr, nullptr, nullptr, nullptr}};
 
 template <>
-const std::string c2py::tp_doc<_c2py_cls_0> = R"DOC(Class for evaluating a diagram of a given order and topology in block-sparse storage
+const std::string c2py::tp_doc<_c2py_cls_efedd95d> = R"DOC(Class for evaluating a diagram of a given order and topology in block-sparse storage
 This class is used to evaluate all the backbone decompositions of a given order and topology. It reads the information from a Backbone object
 and contains the Green's functions and creation/annihilation operators needed to actually compute the diagram. It also contains temporary 
 data structures required for computation.)DOC"
-   + std::string{"\n\n----------\n\n"} + c2py::tp_ctor_doc<_c2py_cls_0>;
+   + std::string{"\n\n----------\n\n"} + c2py::tp_ctor_doc<_c2py_cls_efedd95d>;
 
 // ==================== module functions ====================
 
 // convolve_ppsc
-static auto const _c2py_fun_8 = c2py::dispatcher_f_kw_t{
+static auto const _c2py_fun_83a9af88 = c2py::dispatcher_f_kw_t{
    c2py::cfun([](triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G1,
                  triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G2) { return triqs_xca::block_sparse::convolve_ppsc(G1, G2); },
               "G1", "G2")};
 
 // expectation_value
-static auto const _c2py_fun_9 = c2py::dispatcher_f_kw_t{
+static auto const _c2py_fun_14d9f3ef = c2py::dispatcher_f_kw_t{
    c2py::cfun(
       [](const triqs::operators::many_body_operator_real &op, const triqs::atom_diag::atom_diag<0> &ad,
          triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G_ppsc) { return triqs_xca::block_sparse::expectation_value<false>(op, ad, G_ppsc); },
@@ -276,10 +280,10 @@ static auto const _c2py_fun_9 = c2py::dispatcher_f_kw_t{
       "op", "ad", "G_ppsc")};
 
 // trace
-static auto const _c2py_fun_10 =
+static auto const _c2py_fun_813d75ae =
    c2py::dispatcher_f_kw_t{c2py::cfun([](triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime> G) { return triqs_xca::block_sparse::trace(G); }, "G")};
 
-static const auto _c2py_doc_8 = _c2py_fun_8.doc(R"DOC(
+static const auto _c2py_doc_83a9af88 = _c2py_fun_83a9af88.doc(R"DOC(
 Compute the Volterra "convolution" of two pseudo-particle Green's functions
 
 Parameters
@@ -294,10 +298,10 @@ Returns
 {ret_0}
    Convolution (G1 * G2)()
 )DOC",
-                                                {{c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()},
-                                                 {c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()}},
-                                                {c2py::python_typename<triqs::gfs::block_gf<triqs::mesh::dlr_imtime>>()});
-static const auto _c2py_doc_9 = _c2py_fun_9.doc(
+                                                              {{c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()},
+                                                               {c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()}},
+                                                              {c2py::python_typename<triqs::gfs::block_gf<triqs::mesh::dlr_imtime>>()});
+static const auto _c2py_doc_14d9f3ef = _c2py_fun_14d9f3ef.doc(
    R"DOC(
 Compute the expectation value of the 2nd quantized operator op, <O> = -Tr[O G()]
 using the AtomDiag instance ad to generate a block representation
@@ -321,7 +325,7 @@ Returns
     {c2py::python_typename<const triqs::atom_diag::atom_diag<0> &>(), c2py::python_typename<const triqs::atom_diag::atom_diag<1> &>()},
     {c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()}},
    {c2py::python_typename<nda::dcomplex>()});
-static const auto _c2py_doc_10 = _c2py_fun_10.doc(R"DOC(
+static const auto _c2py_doc_813d75ae = _c2py_fun_813d75ae.doc(R"DOC(
 Take the trace of a pseudo-particle Green's function
 
 Parameters
@@ -329,15 +333,17 @@ Parameters
 G : {par_0}
    Pseudo-particle Green's function
 )DOC",
-                                                  {{c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()}});
+                                                              {{c2py::python_typename<triqs::gfs::block_gf_view<triqs::mesh::dlr_imtime>>()}});
 //--------------------- module function table  -----------------------------
 
+// clang-format off
 static PyMethodDef module_methods[] = {
-   {"convolve_ppsc", (PyCFunction)c2py::pyfkw<_c2py_fun_8>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_8.c_str()},
-   {"expectation_value", (PyCFunction)c2py::pyfkw<_c2py_fun_9>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_9.c_str()},
-   {"trace", (PyCFunction)c2py::pyfkw<_c2py_fun_10>, METH_VARARGS | METH_KEYWORDS, _c2py_doc_10.c_str()},
-   {nullptr, nullptr, 0, nullptr} // Sentinel
+   PMDF("convolve_ppsc", 83a9af88),
+   PMDF("expectation_value", 14d9f3ef),
+   PMDF("trace", 813d75ae),
+   {nullptr, nullptr, 0, nullptr}  // Sentinel
 };
+// clang-format on
 
 //--------------------- module struct & init error definition ------------
 
@@ -366,17 +372,15 @@ extern "C" __attribute__((visibility("default"))) PyObject *PyInit_block_sparse(
 
   PyObject *m;
 
-  if (PyType_Ready(&c2py::wrap_pytype<c2py::py_range>) < 0) return NULL;
-  if (PyType_Ready(&c2py::wrap_pytype<_c2py_cls_0>) < 0) return NULL;
+  if (PyType_Ready(&c2py::wrap_pytype<_c2py_cls_efedd95d>) < 0) return NULL;
 
   m = PyModule_Create(&module_def);
   if (m == NULL) return NULL;
 
-  auto &conv_table = *c2py::conv_table_sptr.get();
-
-  conv_table[std::type_index(typeid(c2py::py_range)).name()] = &c2py::wrap_pytype<c2py::py_range>;
-#define _add_type(T, N) c2py::add_type_object_to_main<T>(N, m, conv_table)
-  _add_type(_c2py_cls_0, "DiagramEvaluator");
+  if (not c2py::register_internal_types()) return NULL;
+#define _add_type(T, N)                                                                                                                              \
+  if (not c2py::add_type_object_to_main<T>(N, m)) return NULL
+  _add_type(_c2py_cls_efedd95d, "DiagramEvaluator");
 #undef _add_type
 
   return m;
