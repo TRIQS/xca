@@ -34,6 +34,7 @@ set(all_tests
   block_sparse_bethe
   block_sparse_normalization
   block_sparse_spgf_ordering
+  block_sparse_hyb_sym_ca2ruo4
   bug_bs_one_fermion
   volterra_integral
   one_time_correlator

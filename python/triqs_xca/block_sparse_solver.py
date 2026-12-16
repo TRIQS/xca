@@ -7,7 +7,7 @@ import triqs.utility.mpi as mpi
 
 from triqs.gfs import Gf, MeshDLRImTime, BlockGf, make_gf_dlr, make_gf_dlr_imfreq
 from triqs.atom_diag import AtomDiag, AtomDiagReal, AtomDiagComplex
-from triqs.operators import Operator
+from triqs.operators import Operator, c, c_dag
 
 from .diag import all_pairings, all_connected_pairings
 
@@ -52,7 +52,8 @@ class BlockSparseSolver(object):
         Triqs style Green's function structure, e.g. ``[('up', 1), ('down', 1)]``, matching the operator content of ``H_loc``.
     conserved_operators : list, optional
         List of conserved operators (``triqs.operators.Operator`` instances). 
-        Default is ``'automatic'`` using the autopartition algorithm of ``triqs.atom_diag``.
+        Default is ``'automatic'`` using the autopartition algorithm of ``triqs.atom_diag``,
+        repartitioned by ``fit_hybridization()`` to also respect the symmetries of the hybridization.
         To disable symmetries and use the dense diagram evaluator (``DenseDiagramEvaluator``), pass an empty list ``[]``.
     timer : Timer, optional
         Timer for performance measurements. Default: ``None`` (will be setup automatically).
@@ -101,8 +102,6 @@ class BlockSparseSolver(object):
                 print(f'use_dense_solver = {self.use_dense_solver}')
             if self.conserved_operators != 'automatic': 
                 print(f'conserved_operators = {self.conserved_operators}')
-        
-        self.eta = 0. # Pseudo particle chemical potential (shift of the pseudo particle energies).
 
         self.mesh_tau = MeshDLRImTime(beta=self.beta, statistic='Fermion', w_max=self.w_max, eps=self.eps, symmetrize=self.dlr_symmetrize)
 
@@ -119,6 +118,11 @@ class BlockSparseSolver(object):
             self.atom_diag = AtomDiag(self.H_loc, self.fundamental_operators, self.conserved_operators)
         self.timer.stop()
 
+        # Only the autopartition is repartitioned by fit_hybridization, user supplied symmetries are kept as is
+        self.repartition_with_hybridization = atom_diag is None and self.conserved_operators == 'automatic'
+        # Off-diagonal hybridization couplings that the subspaces of self.atom_diag respect
+        self.hyb_coupling = np.zeros([len(self.fundamental_operators)]*2, dtype=int)
+
         if verbose and is_root(): 
             #print(f'mesh: {self.mesh_tau}')
             print(f'beta = {beta}, w_max = {w_max}, eps = {eps}, N_DLR = {len(self.mesh_tau)}')
@@ -126,6 +130,16 @@ class BlockSparseSolver(object):
 
         self.timer.start('Dyson')
         self.timer.start('Setup')
+        self.__init_pseudo_particle_propagators()
+        self.timer.stop()
+        self.timer.stop()
+
+
+    def __init_pseudo_particle_propagators(self):
+        """ (Re)initialize the pseudo particle state, whose block structure is set by the subspaces of ``self.atom_diag``. """
+
+        self.eta = 0. # Pseudo particle chemical potential (shift of the pseudo particle energies).
+
         self.G0, self.eta0 = atomic_pseudo_particle_greens_function(self.atom_diag, self.beta, self.mesh_tau)
         self.G = self.G0.copy()
         self.Sigma = self.get_zero_pseudo_particle_propagator()
@@ -133,16 +147,13 @@ class BlockSparseSolver(object):
         # FIXME! Get ito from mesh_tau
         from .pycppdlr import build_dlr_rf
         from .pycppdlr import ImTimeOps
-        ito = ImTimeOps(w_max * beta, build_dlr_rf(w_max * beta, eps, self.dlr_symmetrize), symmetrize=self.dlr_symmetrize)
+        ito = ImTimeOps(self.w_max * self.beta, build_dlr_rf(self.w_max * self.beta, self.eps, self.dlr_symmetrize), symmetrize=self.dlr_symmetrize)
 
         # Compare DLR meshes
         #np.testing.assert_array_almost_equal(np.array([ float(t) for t in self.mesh_tau]), ito.get_itnodes() * beta)
         np.testing.assert_array_almost_equal(self.mesh_tau.dlr_freq, ito.get_rfnodes())
 
         self.dysons = [DysonItPPSC(self.beta, ito, G0_block.data) for _, G0_block in self.G0]
-    
-        self.timer.stop()
-        self.timer.stop()
 
 
     @timer('Adapol hybridization fit')
@@ -207,6 +218,36 @@ class BlockSparseSolver(object):
         self.hyb.tol = tol
         self.hyb.compression = compression
         self.hyb.fit_error = fit_error
+
+        if self.repartition_with_hybridization:
+            # The subspaces must be invariant under the hybridization as well as H_loc, otherwise the pseudo particle
+            # self energy couples subspaces. The coupling threshold matches sym_set_coupling_tol of the C++ symmetry set check.
+            abs_coeffs = np.abs(self.hyb.coefficients)
+            coupling = abs_coeffs.max(axis=0, initial=0.) > 1e-12 * abs_coeffs.max(initial=0.) # produce a Boolean matrix of hybridization couplings
+            coupling = coupling | coupling.T # Ensure symmetry
+            np.fill_diagonal(coupling, False)
+            coupling = coupling.astype(int)
+
+            if not np.array_equal(coupling, self.hyb_coupling):
+                fops = self.fundamental_operators
+                V = Operator()
+                for i, j in zip(*np.nonzero(coupling)):
+                    V += c_dag(*fops[i]) * c(*fops[j]) # Only the pattern sets the partition, unit weights cannot cancel
+
+                self.timer.start('AtomDiag Init')
+                atom_diag = AtomDiag(self.H_loc, fops, V) # atom_diag knows about the hybridzation
+                self.timer.stop()
+
+                partition = lambda ad: { frozenset(f.tolist()) for f in ad.fock_states }
+                if partition(atom_diag) != partition(self.atom_diag):
+                    if verbose and is_root():
+                        print(f'AtomDiag: repartitioned to respect the hybridization, {self.atom_diag.n_subspaces} -> {atom_diag.n_subspaces} subspaces. '
+                              'Resetting the pseudo particle state.')
+                        print_atom_diag_info(atom_diag)
+                    self.atom_diag = atom_diag
+                    self.__init_pseudo_particle_propagators()
+
+                self.hyb_coupling = coupling
 
 
     def __from_blockgf_to_dense(self, G):
